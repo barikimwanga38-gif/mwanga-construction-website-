@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mwanga Construction Company</title>
+
+<style>
+
+/* ===== GENERAL STYLING ===== */
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+scroll-behavior:smooth;
+}
+
+section{
+padding:60px 20px;
+}
+
+h1,h2,h3{
+margin:10px 0;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:#1e3a5f;
+color:white;
+position:fixed;
+width:100%;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:20px;
+font-weight:bold;
+}
+
+.nav-links{
+display:flex;
+list-style:none;
+}
+
+.nav-links li{
+margin-left:20px;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+.nav-links a:hover{
+color:#f9b233;
+}
+
+.hamburger{
+display:none;
+font-size:26px;
+cursor:pointer;
+}
+
+/* ===== HERO ===== */
+.hero{
+background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url('https://images.unsplash.com/photo-1503387762-592deb58ef4e');
+background-size:cover;
+background-position:center;
+color:white;
+text-align:center;
+padding:160px 20px;
+margin-top:70px;
+}
+
+.hero button{
+padding:12px 25px;
+background:#f9b233;
+border:none;
+color:black;
+font-weight:bold;
+cursor:pointer;
+border-radius:5px;
+}
+
+/* ===== SERVICES ===== */
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:#f4f4f4;
+padding:20px;
+border-radius:8px;
+box-shadow:0 4px 8px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+/* ===== STATS ===== */
+.stats{
+background:#1e3a5f;
+color:white;
+display:flex;
+justify-content:space-around;
+text-align:center;
+}
+
+/* ===== PROJECTS ===== */
+.filter-buttons{
+text-align:center;
+margin-bottom:20px;
+}
+
+.filter-buttons button{
+padding:10px 20px;
+margin:5px;
+border:none;
+background:#1e3a5f;
+color:white;
+cursor:pointer;
+border-radius:5px;
+}
+
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.project{
+background:#eee;
+padding:20px;
+border-radius:8px;
+}
+
+/* ===== CONTACT ===== */
+form{
+max-width:500px;
+margin:auto;
+display:flex;
+flex-direction:column;
+}
+
+input,textarea{
+margin:10px 0;
+padding:10px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+padding:10px;
+background:#1e3a5f;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:5px;
+}
+
+/* ===== FOOTER ===== */
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+.nav-links{
+display:none;
+flex-direction:column;
+background:#1e3a5f;
+position:absolute;
+top:60px;
+right:0;
+width:200px;
+padding:20px;
+}
+.nav-links.show{
+display:flex;
+}
+.hamburger{
+display:block;
+}
+.stats{
+flex-direction:column;
+gap:20px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<div class="logo">Mwanga Construction</div>
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<div class="hamburger">☰</div>
+</nav>
+
+<section class="hero" id="home">
+<h1>Building Strong Foundations for a Better Future</h1>
+<p>Professional construction services in Tanzania.</p>
+<button>Get a Free Quote</button>
+</section>
+
+<section id="services">
+<h2 style="text-align:center;">Our Services</h2>
+<div class="services">
+<div class="card">
+<h3>Residential Construction</h3>
+<p>Modern homes built with quality materials.</p>
+</div>
+<div class="card">
+<h3>Commercial Construction</h3>
+<p>Office buildings and business facilities.</p>
+</div>
+<div class="card">
+<h3>Renovation</h3>
+<p>Upgrading and remodeling buildings.</p>
+</div>
+<div class="card">
+<h3>Interior Finishing</h3>
+<p>Professional finishing and decoration.</p>
+</div>
+</div>
+</section>
+
+<section class="stats">
+<div>
+<h2 class="counter" data-target="150">0</h2>
+<p>Projects</p>
+</div>
+<div>
+<h2 class="counter" data-target="10">0</h2>
+<p>Years Experience</p>
+</div>
+<div>
+<h2 class="counter" data-target="100">0</h2>
+<p>Happy Clients</p>
+</div>
+</section>
+
+<section id="projects">
+<h2 style="text-align:center;">Our Projects</h2>
+<div class="filter-buttons">
+<button onclick="filterProjects('all')">All</button>
+<button onclick="filterProjects('residential')">Residential</button>
+<button onclick="filterProjects('commercial')">Commercial</button>
+</div>
+<div class="projects">
+<div class="project residential">
+<h3>Mwenge Apartments</h3>
+<p>Residential building project.</p>
+</div>
+<div class="project commercial">
+<h3>City Office Tower</h3>
+<p>Commercial office building.</p>
+</div>
+<div class="project residential">
+<h3>Mbezi Beach Villas</h3>
+<p>Luxury housing project.</p>
+</div>
+<div class="project commercial">
+<h3>Kariakoo Business Center</h3>
+<p>Business complex project.</p>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<h2 style="text-align:center;">Contact Us</h2>
+<form id="contactForm">
+<input type="text" id="name" placeholder="Full Name">
+<input type="email" id="email" placeholder="Email">
+<textarea id="message" placeholder="Message"></textarea>
+<button type="submit">Send Message</button>
+</form>
+<p id="successMessage" style="text-align:center;color:green;"></p>
+</section>
+
+<footer>
+<p>© 2026 Mwanga Construction Company - Dar es Salaam, Tanzania</p>
+</footer>
+
+<script>
+
+/* Hamburger Menu */
+const hamburger=document.querySelector(".hamburger");
+const navLinks=document.querySelector(".nav-links");
+
+hamburger.onclick=function(){
+navLinks.classList.toggle("show");
+}
+
+/* Counter Animation */
+const counters=document.querySelectorAll(".counter");
+
+counters.forEach(counter=>{
+counter.innerText="0";
+const update=()=>{
+const target=+counter.getAttribute("data-target");
+const c=+counter.innerText;
+const increment=target/100;
+if(c<target){
+counter.innerText=Math.ceil(c+increment);
+setTimeout(update,20);
+}else{
+counter.innerText=target;
+}
+};
+update();
+});
+
+/* Project Filter */
+function filterProjects(category){
+const projects=document.querySelectorAll(".project");
+projects.forEach(project=>{
+if(category==="all"){
+project.style.display="block";
+}
+else if(project.classList.contains(category)){
+project.style.display="block";
+}
+else{
+project.style.display="none";
+}
+});
+}
+
+/* Contact Form Validation */
+document.getElementById("contactForm").addEventListener("submit",function(e){
+e.preventDefault();
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let message=document.getElementById("message").value;
+
+if(name===""||email===""||message===""){
+alert("Please fill all fields");
+return;
+}
+
+document.getElementById("successMessage").innerText="Message sent successfully!";
+});
+
+</script>
+
+</body>
+</html>
